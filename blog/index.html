@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog &mdash; Ankit Sridhar</title>
+  <meta name="description" content="Writing by Ankit Sridhar." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a class="site-title" href="../index.html">ankit sridhar</a>
+      <nav>
+        <a href="../index.html">home</a>
+        <a href="index.html" class="active">blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section>
+        <h2>blog</h2>
+        <div id="post-list" class="blog-list">
+          <p class="status-msg">loading posts...</p>
+        </div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Ankit Sridhar
+    </div>
+  </footer>
+
+  <script>
+    const PER_PAGE = 5;
+    let allPosts = [];
+    let currentPage = 1;
+
+    async function loadPosts() {
+      const listEl = document.getElementById('post-list');
+      try {
+        const res = await fetch('../posts.json');
+        if (!res.ok) throw new Error('Failed to load posts.json');
+        allPosts = await res.json();
+
+        if (!allPosts.length) {
+          listEl.innerHTML = '<p class="status-msg">no posts yet.</p>';
+          return;
+        }
+
+        allPosts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        // Read page from URL
+        const params = new URLSearchParams(window.location.search);
+        currentPage = Math.max(1, parseInt(params.get('page') || '1', 10));
+
+        render();
+      } catch (err) {
+        listEl.innerHTML = `<p class="status-msg">error loading posts: ${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function render() {
+      const listEl = document.getElementById('post-list');
+      const paginationEl = document.getElementById('pagination');
+      const totalPages = Math.ceil(allPosts.length / PER_PAGE);
+
+      currentPage = Math.min(currentPage, totalPages);
+
+      const start = (currentPage - 1) * PER_PAGE;
+      const pagePosts = allPosts.slice(start, start + PER_PAGE);
+
+      listEl.innerHTML = pagePosts.map(post => `
+        <a class="blog-list-item" href="post.html?slug=${encodeURIComponent(post.slug)}">
+          <span class="post-date">${post.date}</span>
+          <span>
+            <div class="post-title">${escapeHtml(post.title)}</div>
+            ${post.description ? `<div class="post-desc">${escapeHtml(post.description)}</div>` : ''}
+          </span>
+        </a>
+      `).join('');
+
+      // Pagination controls — always visible
+      paginationEl.innerHTML = `
+        <button class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&larr; prev</button>
+        <span class="page-info">${currentPage} / ${totalPages}</span>
+        <button class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>next &rarr;</button>
+      `;
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      const url = new URL(window.location);
+      url.searchParams.set('page', page);
+      window.history.pushState({}, '', url);
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(window.location.search);
+      currentPage = Math.max(1, parseInt(params.get('page') || '1', 10));
+      render();
+    });
+
+    loadPosts();
+  </script>
+
+  <script src="../js/type.js" defer></script>
+</body>
+</html>

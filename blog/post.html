@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post &mdash; Ankit Sridhar</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <!-- highlight.js for code syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a class="site-title" href="../index.html">ankit sridhar</a>
+      <nav>
+        <a href="../index.html">home</a>
+        <a href="index.html" class="active">blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a class="back-link" href="index.html">&larr; back to blog</a>
+      <div id="post-container">
+        <p class="status-msg">loading post...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Ankit Sridhar
+    </div>
+  </footer>
+
+  <!-- marked.js for markdown rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+  <!-- highlight.js for code blocks -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <script>
+    // Configure marked to use highlight.js for code blocks
+    marked.setOptions({
+      highlight: function(code, lang) {
+        if (lang && hljs.getLanguage(lang)) {
+          return hljs.highlight(code, { language: lang }).value;
+        }
+        return hljs.highlightAuto(code).value;
+      },
+      gfm: true,
+      breaks: false,
+    });
+
+    async function loadPost() {
+      const container = document.getElementById('post-container');
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+
+      if (!slug || !/^[a-z0-9-]+$/i.test(slug)) {
+        container.innerHTML = '<p class="status-msg">no post specified.</p>';
+        return;
+      }
+
+      try {
+        // Fetch the markdown file
+        const mdRes = await fetch(`posts/${encodeURIComponent(slug)}.md`);
+        if (!mdRes.ok) throw new Error('Post not found.');
+        const markdown = await mdRes.text();
+
+        // Parse frontmatter (optional) — lines starting with --- ... ---
+        const { meta, body } = parseFrontmatter(markdown);
+
+        // Update page title
+        if (meta.title) {
+          document.title = `${meta.title} — Ankit Sridhar`;
+        }
+
+        // Render
+        const html = marked.parse(body);
+        container.innerHTML = `
+          <div class="post-header">
+            <h1>${escapeHtml(meta.title || slug)}</h1>
+            <div class="post-meta">${meta.date || ''}</div>
+          </div>
+          <div class="post-body">${html}</div>
+        `;
+
+        // Apply syntax highlighting to any code blocks not already highlighted
+        container.querySelectorAll('pre code:not(.hljs)').forEach(el => hljs.highlightElement(el));
+
+      } catch (err) {
+        container.innerHTML = `<p class="status-msg">${escapeHtml(err.message)}</p>`;
+      }
+    }
+
+    function parseFrontmatter(text) {
+      const fmRegex = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/;
+      const match = text.match(fmRegex);
+      if (!match) return { meta: {}, body: text };
+
+      const meta = {};
+      match[1].split('\n').forEach(line => {
+        const colonIdx = line.indexOf(':');
+        if (colonIdx === -1) return;
+        const key = line.slice(0, colonIdx).trim();
+        const val = line.slice(colonIdx + 1).trim().replace(/^["']|["']$/g, '');
+        meta[key] = val;
+      });
+
+      return { meta, body: match[2] };
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    loadPost();
+  </script>
+
+  <script src="../js/type.js" defer></script>
+</body>
+</html>
