@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work &mdash; Ankit Sridhar</title>
+  <meta name="description" content="What Ankit Sridhar has shipped — products, research and open source, in order." />
+  <meta property="og:title" content="Work — Ankit Sridhar" />
+  <meta property="og:description" content="What I've shipped — products, research and open source, in order." />
+  <meta property="og:url" content="https://ankitsridhar.in/work/" />
+  <meta property="og:image" content="https://ankitsridhar.in/assets/avatar-glitch-cropped.png" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a class="site-title" href="../index.html">ankit sridhar</a>
+      <nav>
+        <a href="../index.html">home</a>
+        <a href="index.html" class="active">work</a>
+        <a href="../blog/index.html">blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section>
+        <h2>work</h2>
+        <div id="timeline" class="timeline">
+          <p class="status-msg">loading...</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Ankit Sridhar
+    </div>
+  </footer>
+
+  <script>
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function chips(links) {
+      if (!links || !links.length) return '';
+      return `<span class="chips">${links.map(l =>
+        `<a class="chip" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+      ).join('')}</span>`;
+    }
+
+    function entry(e) {
+      const when = e.end ? `${esc(e.start)} — ${esc(e.end)}` : esc(e.start);
+      const org = e.orgUrl
+        ? `<a href="${esc(e.orgUrl)}" target="_blank" rel="noopener">${esc(e.org)}</a>`
+        : esc(e.org);
+      const note = e.orgNote ? ` <span class="tl-org-note">${esc(e.orgNote)}</span>` : '';
+      const role = e.role ? `<span class="tl-role">${esc(e.role)}</span>` : '';
+
+      return `
+        <article class="tl-entry${e.compact ? ' tl-compact' : ''}">
+          <div class="tl-marker" aria-hidden="true"><span class="tl-dot"></span></div>
+          <div class="tl-body">
+            <div class="tl-when">${when}</div>
+            <h3 class="tl-org">${org}${note}${role}</h3>
+            <p class="tl-desc">${esc(e.desc)}</p>
+            ${chips(e.links)}
+          </div>
+        </article>`;
+    }
+
+    async function load() {
+      const el = document.getElementById('timeline');
+      try {
+        const res = await fetch('../work.json');
+        if (!res.ok) throw new Error('failed to load work.json');
+        const entries = await res.json();
+        el.innerHTML = entries.map(entry).join('');
+      } catch (err) {
+        el.innerHTML = `<p class="status-msg">error: ${esc(err.message)}</p>`;
+      }
+    }
+
+    load();
+  </script>
+  <script src="../js/type.js" defer></script>
+</body>
+</html>

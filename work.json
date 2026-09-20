@@ -1,0 +1,78 @@
+[
+  {
+    "org": "Vibrant Labs",
+    "orgNote": "YC W24",
+    "orgUrl": "https://vibrantlabs.com",
+    "role": "Founding Engineer",
+    "start": "2025",
+    "end": "now",
+    "desc": "Building evaluation environments and training infrastructure for frontier agents. Re-architected ServiceNow's EnterpriseOps-Gym into a generic tool-calling environment and built the expert-grading platform behind Enterprise Worlds / ITSMBench, a public benchmark. Wrote Gordon, a Python SDK for evaluating OpenAI, Anthropic and Gemini models on long-horizon computer-use tasks. Replaced a human-in-the-loop data pipeline with fully automated parallel agents for synthetic data and RL fine-tuning.",
+    "links": [
+      {
+        "label": "research",
+        "url": "https://vibrantlabs.com/research/enterprise-worlds-itsmbench"
+      },
+      {
+        "label": "benchmark",
+        "url": "https://enterpriseworlds.vibrantlabs.com/"
+      },
+      {
+        "label": "gordon",
+        "url": "https://vibrantlabs.com/blog/pa-bench"
+      }
+    ]
+  },
+  {
+    "org": "Kong",
+    "orgUrl": "https://konghq.com",
+    "role": "Software Engineer II",
+    "start": "Feb 2025",
+    "end": "Sep 2025",
+    "desc": "Designed and shipped the v1 trace-query APIs for the observability service that became the Debugger product in Konnect — distributed trace capture across API Gateway data planes on Grafana Tempo, Flink and Kafka. Benchmarked Druid, ClickHouse, VictoriaLogs and Loki on latency, cost and scale; the write-up decided the team's log architecture.",
+    "links": [
+      {
+        "label": "debugger",
+        "url": "https://docs.konghq.com/konnect/debugger/"
+      }
+    ]
+  },
+  {
+    "org": "Hoppscotch",
+    "orgUrl": "https://hoppscotch.io",
+    "role": "Product Engineer · Cloud Lead",
+    "start": "May 2022",
+    "end": "Jan 2025",
+    "desc": "Founding engineer on Hoppscotch Cloud, the hosted version of the open-source API client, from launch to 1M+ users. Owned backend, infrastructure and feature delivery. Shipped Cloud for Orgs — multi-tenant data model, org-level access control, Stripe billing — as the product's first paid tier. Moved the platform off Prisma Cloud onto self-managed GCP and took response times from 2–4s to under 200ms. Led the NestJS + GraphQL rebuild that made the platform self-hostable.",
+    "links": [
+      {
+        "label": "product",
+        "url": "https://hoppscotch.io"
+      },
+      {
+        "label": "github",
+        "url": "https://github.com/hoppscotch/hoppscotch"
+      }
+    ]
+  },
+  {
+    "org": "Imgur",
+    "orgUrl": "https://imgur.com",
+    "role": "Full Stack Engineer",
+    "start": "Feb 2021",
+    "end": "Apr 2022",
+    "desc": "Shipped features and led microservice migrations from PHP to Go for a platform serving 300M monthly active users across web, Android and iOS. Built moderation tooling and integrated NCMEC reporting into the backend for Trust & Safety."
+  },
+  {
+    "org": "Earlier",
+    "start": "2020",
+    "end": "2021",
+    "compact": true,
+    "desc": "Intern at Acceletrade (Sigmaquant), building the Kafka-messaging proof-of-concept and tuning high-frequency trading strategies for low-latency execution. Before that, HealthKart — a CNN-based real-time food detector with TensorFlow and transfer learning.",
+    "links": [
+      {
+        "label": "healthkart blog",
+        "url": "https://engineering.healthkart.com/2020/04/15/transfer-learning-our-plunge-into-making-an-object-detector/"
+      }
+    ]
+  }
+]

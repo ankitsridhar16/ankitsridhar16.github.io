@@ -558,6 +558,145 @@ footer .container {
   color: var(--text-muted);
 }
 
+
+/* ── More link ── */
+.more-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+
+/* ── About: now line ── */
+.about-text p + p {
+  margin-top: 1rem;
+}
+
+.now {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.now-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-right: 0.6rem;
+}
+
+/* ── Chips (artifact links) ── */
+.chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 0.3em 0.55em;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.chip::before {
+  content: '↗ ';
+  opacity: 0.6;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+/* ── Timeline ── */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.3rem;
+  width: 1px;
+  background: var(--border);
+}
+
+.tl-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.6rem 1fr;
+  gap: 1.25rem;
+}
+
+.tl-marker {
+  position: relative;
+}
+
+.tl-dot {
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.tl-compact .tl-dot {
+  border-color: var(--border);
+}
+
+.tl-when {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.15rem;
+}
+
+.tl-org {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.tl-org a { color: var(--text); }
+.tl-org a:hover { color: var(--accent); text-decoration: none; }
+
+.tl-org-note {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.tl-role {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.tl-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 0.6rem;
+}
+
+.tl-compact .tl-desc {
+  font-size: 0.85rem;
+}
+
 /* ── Responsive ── */
 
 /* Tablet / large mobile (≤ 600px) */
@@ -594,6 +733,9 @@ footer .container {
   .blog-list-item { flex-direction: column; gap: 0.2rem; }
 
   .contact-list li { flex-direction: column; gap: 0.1rem; }
+
+  .timeline { gap: 2.25rem; }
+  .tl-entry { gap: 0.9rem; }
 
   .post-body pre { padding: 0.75rem; }
 }
